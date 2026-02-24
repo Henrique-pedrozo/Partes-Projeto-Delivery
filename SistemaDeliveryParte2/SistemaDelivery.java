@@ -1,10 +1,13 @@
 package SistemaDeliveryParte2;
 
+import java.sql.SQLOutput;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class SistemaDelivery {
     Scanner sc = new Scanner(System.in);
+    private List<Pedidos> listaDePedidos = new ArrayList<>();
 
     Pedidos criarPedido() {
         System.out.println("Criando Pedido");
@@ -21,7 +24,18 @@ public class SistemaDelivery {
         pedido.restaurante = restaurante;
         pedido.valorTotal = valorTotal;
 
+        listaDePedidos.add(pedido);
         return pedido;
+    }
+
+    public void listarPedidos() {
+        if (listaDePedidos.isEmpty()) {
+            System.out.println("Nenhum pedido foi feito");
+        }
+        System.out.println("----Listando pedidos-----");
+        for (Pedidos p : listaDePedidos) {
+            System.out.println("Cliente: " + p.cliente.nome + " | Valor: R$ " + p.valorTotal);
+        }
     }
 
     private Cliente lerDadosCliente() {
@@ -40,9 +54,4 @@ public class SistemaDelivery {
         return restaurante;
     }
 
-    private Pedidos listarPedidos() {
-        ArrayList<Pedidos> arrayList = new ArrayList<>();
-        arrayList.add(criarPedido());
-        return null;
-    }
 }
