@@ -4,6 +4,10 @@ public class Cliente {
     String nome;
     String telefone;
 
+    public void exibirInformacoes() {
+        System.out.println("Nome: " + this.nome + " | Telefone: " + this.telefone);
+    }
+
     public String getNome() {
         return nome;
     }
