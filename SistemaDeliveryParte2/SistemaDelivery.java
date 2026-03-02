@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SistemaDelivery {
-    private List<Pedido> listaDePedidos = new ArrayList<>();
+    List<Pedido> listaDePedidos = new ArrayList<>();
 
     public void criarPedido(Cliente c, Restaurante r, double valor) {
         Pedido pedido = new Pedido();
@@ -13,7 +13,7 @@ public class SistemaDelivery {
         pedido.valorTotal = valor;
 
         listaDePedidos.add(pedido);
-        System.out.println("Pedido criado com sucesso para o cliente: " + c.nome);
+        System.out.println("Pedido criado com sucesso para o cliente: " + c.getNome());
     }
 
     public void listarPedidos() {
@@ -22,7 +22,7 @@ public class SistemaDelivery {
         }
         System.out.println("----Listando pedidos-----");
         for (Pedido p : listaDePedidos) {
-            System.out.println("Cliente: " + p.cliente.nome + " | Valor: R$ " + p.valorTotal);
+            System.out.println("Cliente: " + p.cliente.getNome() + " | Valor: R$ " + p.valorTotal);
         }
     }
 
