@@ -7,7 +7,6 @@ public class Entregador extends Usuario{
         if (nome == null || nome.isEmpty() || telefone == null || telefone.isEmpty()) {
             System.out.println("Nome do entregador ou o telefone não pode ser nulo ou vazio");
         }
-
     }
 
     @Override

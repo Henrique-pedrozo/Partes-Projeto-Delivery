@@ -32,8 +32,9 @@ public class SistemaDelivery {
             System.out.println("ID: " + p.getId() +
                     " | Cliente: " + p.getCliente().getNome() +
                     " | Restaurante: " + p.getRestaurante().getNome() +
-                    " | Valor: R$ " + p.getValorTotal() +
-                    " | Entregador: " + p.getEntregador());
+                    " | Entregador: " + p.getEntregador().getNome() +
+                    " | Valor: R$ " + p.getValorTotal());
+
         }
     }
 
