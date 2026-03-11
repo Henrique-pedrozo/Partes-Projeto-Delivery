@@ -11,12 +11,11 @@ public class Main {
         Restaurante restaurante1 = new Restaurante("Pizzaria do Mario", "Rua Joaquim do Limpo, 123", "Italiana");
         Restaurante restaurante2 = new Restaurante("Hamburgueria Texas", "Rua Burrito lindo, 123", "Mexicana");
 
-        System.out.println("--------------Cliente---------------");
-        cliente1.exibirDados();
-        cliente2.exibirDados();
-        System.out.println("--------------Entregador---------------");
-        entregador1.exibirDados();
-        entregador2.exibirDados();
+        Usuario[] usuarios = {cliente1, cliente2, entregador1, entregador2};
+        System.out.println("--------------Usuarios---------------");
+        for (Usuario usuario : usuarios) {
+            usuario.exibirDados();
+        }
         System.out.println("===================================================");
 
         sistema.criarPedido(cliente1, restaurante1, entregador1,85.50);

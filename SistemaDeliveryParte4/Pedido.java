@@ -6,13 +6,16 @@ public class Pedido {
 
     private Cliente cliente;
     private Restaurante restaurante;
+    private Entregador entregador;
+
     private double valorTotal;
 
-    public Pedido(Cliente cliente, Restaurante restaurante, double valorTotal) {
+    public Pedido(Cliente cliente, Restaurante restaurante, Entregador entregador,double valorTotal) {
         contadorGlobal++;
         this.id = contadorGlobal;
 
         this.cliente = cliente;
+        this.entregador = entregador;
         this.restaurante = restaurante;
         this.valorTotal = valorTotal;
     }
@@ -56,6 +59,15 @@ public class Pedido {
     public Restaurante getRestaurante() {
         return restaurante;
     }
+
+    public Entregador getEntregador() {
+        return entregador;
+    }
+
+    public void setEntregador(Entregador entregador) {
+        this.entregador = entregador;
+    }
+
 
 
 }

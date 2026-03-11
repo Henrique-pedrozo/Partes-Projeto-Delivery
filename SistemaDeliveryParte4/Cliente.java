@@ -2,7 +2,7 @@ package SistemaDeliveryParte4;
 
 public class  Cliente extends Usuario{
 
-    public Cliente(String nome, String telefone, String email) {
+    public Cliente(String nome, String email, String telefone) {
         super(nome, email, telefone);
         if (nome == null || nome.isEmpty() || telefone == null || telefone.isEmpty()) {
             System.out.println("Nome ou Telefone não pode ser nullo");

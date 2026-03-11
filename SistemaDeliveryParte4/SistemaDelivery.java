@@ -6,8 +6,6 @@ import java.util.List;
 public class SistemaDelivery {
     private List<Pedido> listaDePedidos = new ArrayList<>();
 
-
-
     public void criarPedido(Cliente c, Restaurante r, Entregador e,double valor) {
         if (valor <= 0) {
             throw new IllegalArgumentException("O valor do pedido deve ser maior que zero");
@@ -16,7 +14,7 @@ public class SistemaDelivery {
             throw new IllegalArgumentException("O cliente, restaurante e entregador devem ser informados");
         }
 
-        Pedido pedido = new Pedido(c, r, valor);
+        Pedido pedido = new Pedido(c, r, e ,valor);
 
         pedido.setValorTotal(valor);
 
@@ -27,31 +25,17 @@ public class SistemaDelivery {
     public void listarPedidos() {
         if (listaDePedidos.isEmpty()) {
             System.out.println("Nenhum pedido foi feito");
+            return;
         }
         System.out.println("----Listando pedidos-----");
         for (Pedido p : listaDePedidos) {
             System.out.println("ID: " + p.getId() +
                     " | Cliente: " + p.getCliente().getNome() +
                     " | Restaurante: " + p.getRestaurante().getNome() +
-                    " | Valor: R$ " + p.getValorTotal());
+                    " | Valor: R$ " + p.getValorTotal() +
+                    " | Entregador: " + p.getEntregador());
         }
     }
-
-   /* private Cliente lerDadosCliente() {
-        Cliente cliente = new Cliente();
-        System.out.println("Digite o nome do cliente: ");
-        cliente.nome = sc.nextLine();
-        System.out.println("Digite o telefone do cliente: ");
-        cliente.telefone = sc.nextLine();
-        return cliente;
-    }*/
-
-   /* private Restaurante lerDadosRestaurante() {
-        Restaurante restaurante = new Restaurante();
-        System.out.println("Digite o nome do restaurante");
-        restaurante.setNome(sc.nextLine());
-        return restaurante;
-    }*/
 
     public List<Pedido> getListaDePedidos() {
         return listaDePedidos;
